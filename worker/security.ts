@@ -5,7 +5,7 @@ const encoder = new TextEncoder();
 export const PIN_ITERATIONS = 100_000;
 export const RATE_WINDOW_SECONDS = 15 * 60;
 export const IP_ATTEMPTS = 8;
-export const GLOBAL_ATTEMPTS = 60;
+export const GLOBAL_ATTEMPTS = 200;
 
 export const base64url = (bytes: Uint8Array): string => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
 const fromBase64url = (value: string): Uint8Array => {

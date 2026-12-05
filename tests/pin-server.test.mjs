@@ -137,7 +137,7 @@ describe('real Worker PIN authentication and authorization', () => {
 
   it('applies the global guard even when the next attempt uses a new IP', async () => {
     const windowStart = Math.floor(Date.now() / 1000 / 900) * 900;
-    await database.prepare('INSERT INTO rate_limits(bucket_key, window_start, attempts) VALUES (?, ?, ?)').bind(`global:${WORKSPACE}`, windowStart, 60).run();
+    await database.prepare('INSERT INTO rate_limits(bucket_key, window_start, attempts) VALUES (?, ?, ?)').bind(`global:${WORKSPACE}`, windowStart, 200).run();
     const response = await api('/api/unlock', { method: 'POST', body: { pin: PIN }, ip: '198.51.100.99' });
     expect(response.status).toBe(429);
     expect((await database.prepare("SELECT COUNT(*) AS count FROM rate_limits WHERE bucket_key LIKE 'ip:%'").first()).count).toBe(0);
